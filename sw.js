@@ -1,6 +1,7 @@
-/* Ofir Karate service worker: show the saved copy instantly, refresh it in the background. ver 1795904050 */
+self.__A=["a1-b26c875f.js", "a2-ad461024.js"];
+/* Ofir Karate service worker: show the saved copy instantly, refresh it in the background. ver 1795946407 */
 const C = 'ofk-1';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.all(['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].map(p => { const u = new URL(p, location.href); return fetch(u).then(r => r.status === 200 && c.put(u.origin + u.pathname, r)).catch(() => {}); })))); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.all(['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].concat(self.__A || []).map(p => { const u = new URL(p, location.href); return fetch(u).then(r => r.status === 200 && c.put(u.origin + u.pathname, r)).catch(() => {}); })))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
