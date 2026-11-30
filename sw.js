@@ -1,5 +1,5 @@
 self.__A=["a1-9c5675eb.js", "a2-671082f4.js"];
-/* Ofir Karate service worker. ver 1795967969
+/* Ofir Karate service worker. ver 1796024162
    page + everything else: network first (no-cache, so updates reach everyone right away), saved copy only when offline.
    image files a1-/a2-<hash>.js never change (new name each build): saved copy first. */
 const C = 'ofk-2';
